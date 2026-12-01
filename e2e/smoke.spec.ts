@@ -74,7 +74,10 @@ test('renders default videos and detail panel', async ({ page }) => {
     page.getByRole('button', { name: 'Bacon Cheeseburger Basics' }),
   ).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'Bacon Cheeseburger Basics' }),
+    page.getByRole('heading', {
+      name: 'Bacon Cheeseburger Basics',
+      level: 1,
+    }),
   ).toBeVisible();
   await expect(page.getByText('Default search video one')).toBeVisible();
 });
@@ -89,7 +92,7 @@ test('search updates results and detail panel', async ({ page }) => {
     page.getByRole('button', { name: 'Cats Compilation' }),
   ).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'Cats Compilation' }),
+    page.getByRole('heading', { name: 'Cats Compilation', level: 1 }),
   ).toBeVisible();
   await expect(page.getByText('Cats search video one')).toBeVisible();
 });
@@ -99,7 +102,7 @@ test('selecting another video updates the detail view', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Burger Science' }).click();
   await expect(
-    page.getByRole('heading', { name: 'Burger Science' }),
+    page.getByRole('heading', { name: 'Burger Science', level: 1 }),
   ).toBeVisible();
   await expect(page.getByText('Default search video two')).toBeVisible();
 });
