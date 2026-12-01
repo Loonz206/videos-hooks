@@ -14,22 +14,18 @@ const VideoItem = ({
   };
 
   return (
-    <button
-      type="button"
-      className="item video-item-card"
-      onClick={handleSelect}
-    >
+    <button type="button" className="video-item-card" onClick={handleSelect}>
       <img
-        className="ui image"
+        className="video-item-card__thumbnail"
         src={video.snippet.thumbnails.medium.url}
-        alt={video.snippet.description}
+        alt={video.snippet.description || video.snippet.title}
         loading="lazy"
         width="320"
         height="180"
       />
-      <div className="content">
-        <div className="header" />
-        {video.snippet.title}
+      <div className="video-item-card__content">
+        <h3 className="video-item-card__title">{video.snippet.title}</h3>
+        <p className="video-item-card__meta">Video result</p>
       </div>
     </button>
   );

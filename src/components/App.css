@@ -1,9 +1,84 @@
-.app-container.ui.container {
-  padding: 1rem 0 2rem;
+:root {
+  color-scheme: light;
 }
 
-.app-layout.ui.grid {
-  margin-top: 0.5rem;
+body {
+  margin: 0;
+  background: #f9f9f9;
+  color: #0f0f0f;
+  font-family:
+    Roboto, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+    Arial, sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
+}
+
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 56px;
+  padding: 0.75rem 0;
+  background: rgba(249, 249, 249, 0.98);
+  backdrop-filter: blur(6px);
+}
+
+.app-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  user-select: none;
+}
+
+.app-logo__badge {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 22px;
+  border-radius: 0.45rem;
+  background: #ff0000;
+  color: #fff;
+  font-size: 0.74rem;
+  padding-left: 1px;
+}
+
+.app-logo__text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(320px, 1fr);
+  gap: 1.2rem;
+}
+
+.app-layout__primary,
+.app-layout__secondary {
+  min-width: 0;
+}
+
+.app-layout__secondary {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.video-list {
+  display: grid;
+  gap: 0.75rem;
 }
 
 .loading-screen {
@@ -103,11 +178,36 @@
 }
 
 @media (max-width: 767px) {
-  .app-container.ui.container {
-    padding-inline: 1rem;
+  .app-shell {
+    padding: 0 0.75rem 1.25rem;
+  }
+
+  .app-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding-top: 0.6rem;
+  }
+
+  .app-logo {
+    justify-content: center;
+  }
+
+  .app-layout {
+    grid-template-columns: 1fr;
   }
 
   .error-screen__card {
     padding: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1080px) {
+  .app-shell {
+    padding-inline: 1rem;
+  }
+
+  .app-layout {
+    grid-template-columns: 1fr;
   }
 }
