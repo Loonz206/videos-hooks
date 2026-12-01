@@ -103,6 +103,7 @@ The workflow is intentionally tool-agnostic:
    - Include the validation commands and results in the PR summary.
 
 CI runs quality gates on the `.nvmrc` runtime and verifies compatibility on Node 24.
+The quality job runs `pnpm run test:ci` (coverage threshold + coverage report generation) on every PR targeting `main`/`develop` and every push to `main`/`develop`.
 Coverage upload to Codecov (and therefore the coverage badges) requires a `CODECOV_TOKEN` repository secret.
 
 ### Git hooks and staged validation

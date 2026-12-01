@@ -18,6 +18,8 @@ jobs:
     name: Quality (Node from .nvmrc)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
     steps:
       - name: Checkout code
@@ -53,23 +55,23 @@ jobs:
         run: pnpm run build
 
       - name: Require Codecov token on protected refs
-        if: ${{ github.ref_protected && secrets.CODECOV_TOKEN == '' }}
+        if: ${{ github.ref_protected && env.CODECOV_TOKEN == '' }}
         run: |
           echo "CODECOV_TOKEN is required on protected refs to publish coverage and keep badges current."
           exit 1
 
       - name: Upload coverage reports to Codecov
-        if: ${{ secrets.CODECOV_TOKEN != '' }}
+        if: ${{ env.CODECOV_TOKEN != '' }}
         uses: codecov/codecov-action@v7.0.0
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          token: ${{ env.CODECOV_TOKEN }}
           files: ./coverage/lcov.info
           flags: unittests
           fail_ci_if_error: true
           verbose: true
 
       - name: Skip Codecov upload when token is unavailable
-        if: ${{ secrets.CODECOV_TOKEN == '' }}
+        if: ${{ env.CODECOV_TOKEN == '' }}
         run: echo "Skipping Codecov upload because CODECOV_TOKEN is not configured."
 
   node24-compat:
