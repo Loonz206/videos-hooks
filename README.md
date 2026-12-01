@@ -2,7 +2,7 @@
 
 [![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg)](http://commitizen.github.io/cz-cli/)
 [![code style: biome](https://img.shields.io/badge/code_style-biome-60a5fa.svg?style=flat-square)](https://biomejs.dev/)
-[![Github Actions Status](https://github.com/Loonz206/videos-hooks/actions/workflows/ci.yml/badge.svg)](https://github.com/Loonz206/videos-hooks/actions/workflows/ci.yml)
+[![Github Actions Status](https://github.com/Loonz206/videos-hooks/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/Loonz206/videos-hooks/actions/workflows/ci.yml)
 [![Codecov](https://codecov.io/gh/Loonz206/videos-hooks/branch/main/graph/badge.svg)](https://codecov.io/gh/Loonz206/videos-hooks/branch/main)
 [![Coverage](https://img.shields.io/codecov/c/github/Loonz206/videos-hooks?label=coverage)](https://codecov.io/gh/Loonz206/videos-hooks/branch/main)
 
