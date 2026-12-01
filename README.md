@@ -5,6 +5,14 @@
 [![Github Actions Status](https://github.com/Loonz206/videos-hooks/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/Loonz206/videos-hooks/actions/workflows/ci.yml)
 [![Codecov](https://codecov.io/gh/Loonz206/videos-hooks/branch/main/graph/badge.svg)](https://codecov.io/gh/Loonz206/videos-hooks/branch/main)
 [![Coverage](https://img.shields.io/codecov/c/github/Loonz206/videos-hooks?label=coverage)](https://codecov.io/gh/Loonz206/videos-hooks/branch/main)
+[![React](https://img.shields.io/badge/React-19.1-61DAFB.svg?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF.svg?logo=vite&logoColor=white)](https://vite.dev/)
+[![TanStack Query](https://img.shields.io/badge/TanStack_Query-5-FF4154.svg?logo=reactquery&logoColor=white)](https://tanstack.com/query/latest)
+[![Jest](https://img.shields.io/badge/Jest-30-C21325.svg?logo=jest&logoColor=white)](https://jestjs.io/)
+[![Playwright](https://img.shields.io/badge/Playwright-1.64-45ba4b.svg?logo=playwright&logoColor=white)](https://playwright.dev/)
+[![pnpm](https://img.shields.io/badge/pnpm-10.17-F69220.svg?logo=pnpm&logoColor=white)](https://pnpm.io/)
+[![Node](https://img.shields.io/badge/Node.js-22-5FA04E.svg?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 
 A modern React course project that demonstrates advanced React concepts using custom hooks, context, and functional components. This app allows users to search for YouTube videos and view details, leveraging the YouTube Data API v3.
 
