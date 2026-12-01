@@ -14,24 +14,22 @@ const SearchBar = ({
   };
 
   return (
-    <div className="searchbar ui segment">
-      <form className="ui form" onSubmit={onSubmit}>
-        <div className="field">
-          <label htmlFor="video-search-input">Video Search</label>
-          <div className="searchbar__controls">
-            <input
-              id="video-search-input"
-              type="text"
-              value={term}
-              onChange={(event) => setTerm(event.target.value)}
-            />
-            <button
-              type="submit"
-              className="ui primary button searchbar__button"
-            >
-              Search
-            </button>
-          </div>
+    <div className="searchbar">
+      <form onSubmit={onSubmit}>
+        <label className="searchbar__label" htmlFor="video-search-input">
+          Video Search
+        </label>
+        <div className="searchbar__controls">
+          <input
+            id="video-search-input"
+            type="text"
+            value={term}
+            placeholder="Search videos"
+            onChange={(event) => setTerm(event.target.value)}
+          />
+          <button type="submit" className="searchbar__button">
+            Search
+          </button>
         </div>
       </form>
     </div>

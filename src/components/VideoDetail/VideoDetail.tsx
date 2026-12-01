@@ -12,11 +12,11 @@ interface Video {
 
 const VideoDetail = ({ video }: { video: Video | null }) => {
   if (!video) {
-    return <div>Loading....</div>;
+    return <div className="video-detail__loading">Loading...</div>;
   }
   const videoSrc = `https://www.youtube.com/embed/${video.id.videoId}`;
   return (
-    <div>
+    <article className="video-detail">
       <div className="video-detail__embed">
         <iframe
           title="video player"
@@ -27,11 +27,11 @@ const VideoDetail = ({ video }: { video: Video | null }) => {
           style={{ border: 0 }}
         />
       </div>
-      <div className="ui segment">
-        <h4>{video.snippet.title}</h4>
-        <p>{video.snippet.description}</p>
+      <div className="video-detail__card">
+        <h1 className="video-detail__title">{video.snippet.title}</h1>
+        <p className="video-detail__description">{video.snippet.description}</p>
       </div>
-    </div>
+    </article>
   );
 };
 

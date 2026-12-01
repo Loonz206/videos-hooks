@@ -25,18 +25,24 @@ const App = () => {
 
   return (
     <SearchContext.Provider value={selectedVideo}>
-      <div className="ui container app-container">
-        <SearchBar onFormSubmit={search} />
-        <div className="ui stackable grid app-layout">
-          <div className="ui row">
-            <div className="eleven wide column app-layout__primary">
-              <VideoDetail video={selectedVideo} />
-            </div>
-            <div className="five wide column app-layout__secondary">
-              <VideoList onVideoSelect={setSelectedVideo} videos={videos} />
-            </div>
+      <div className="app-shell">
+        <header className="app-topbar">
+          <div className="app-logo">
+            <span className="app-logo__badge" aria-hidden="true">
+              ▶
+            </span>
+            <span className="app-logo__text">VideoHooks</span>
           </div>
-        </div>
+          <SearchBar onFormSubmit={search} />
+        </header>
+        <main className="app-layout">
+          <section className="app-layout__primary">
+            <VideoDetail video={selectedVideo} />
+          </section>
+          <aside className="app-layout__secondary">
+            <VideoList onVideoSelect={setSelectedVideo} videos={videos} />
+          </aside>
+        </main>
       </div>
     </SearchContext.Provider>
   );
