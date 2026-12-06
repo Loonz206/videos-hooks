@@ -1,4 +1,8 @@
-import { getSessionCache, setDataToCache } from './sessionCache';
+import {
+  cleanUpStorage,
+  getSessionCache,
+  setDataToCache,
+} from './sessionCache';
 
 // Mock store for isolation
 jest.mock('store', () => {
@@ -75,8 +79,6 @@ describe('sessionCache', () => {
     const expired = { id: 'expired', expiry: now - 1000, value: [0] };
     const valid = { id: 'valid', expiry: now + 100000, value: [1] };
     const data = { expired, valid };
-    // Import cleanUpStorage directly for test
-    const { cleanUpStorage } = require('./sessionCache');
     cleanUpStorage(data);
     expect(data.expired).toBeUndefined();
     expect(data.valid).toBeDefined();
@@ -87,9 +89,34 @@ describe('sessionCache', () => {
     const a = { id: 'a', expiry: now + 1000, value: [1] };
     const b = { id: 'b', expiry: now + 2000, value: [2] };
     const data = { a, b };
-    const { cleanUpStorage } = require('./sessionCache');
     cleanUpStorage(data);
     // Only one should remain
     expect(Object.keys(data).length).toBe(1);
+  });
+
+  test('setDataToCache handles write failures and attempts cleanup', () => {
+    const callsBefore = store.set.mock.calls.length;
+
+    store.set
+      .mockImplementationOnce(() => {
+        throw new Error('quota exceeded');
+      })
+      .mockImplementation(() => undefined);
+
+    expect(() => setDataToCache('foo', [1, 2, 3])).not.toThrow();
+    expect(store.set.mock.calls.length - callsBefore).toBe(2);
+  });
+
+  test('cleanUpStorage throws when cleanup persistence fails', () => {
+    const now = Date.now();
+    const data = {
+      only: { id: 'only', expiry: now + 1000, value: [1] },
+    };
+
+    store.set.mockImplementationOnce(() => {
+      throw new Error('still full');
+    });
+
+    expect(() => cleanUpStorage(data)).toThrow('still full');
   });
 });

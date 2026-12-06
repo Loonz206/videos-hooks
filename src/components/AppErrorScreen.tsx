@@ -26,7 +26,9 @@ const AppErrorScreen = ({ error, errorId, onRetry }: AppErrorScreenProps) => {
         <button
           type="button"
           className="error-screen__button"
-          onClick={onRetry ?? (() => window.location.reload())}
+          onClick={
+            onRetry ?? globalThis.location.reload.bind(globalThis.location)
+          }
         >
           Try again
         </button>

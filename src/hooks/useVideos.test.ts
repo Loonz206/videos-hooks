@@ -194,6 +194,14 @@ describe('useVideos', () => {
     await expect(queryFn()).rejects.toThrow('API Error: 500');
   });
 
+  it('throws when queryFn is called without a search term', async () => {
+    renderHook(() => useVideos(''));
+
+    const queryFn = mockedUseQuery.mock.calls[0][0].queryFn;
+
+    await expect(queryFn()).rejects.toThrow('No search term provided');
+  });
+
   it('uses an empty array when useQuery returns undefined data', () => {
     mockedUseQuery.mockImplementation(() => ({
       data: undefined,
@@ -217,5 +225,20 @@ describe('useVideos', () => {
       retry: 0,
       throwOnError: false,
     });
+  });
+
+  it('normalizes non-Error query errors to a friendly message', () => {
+    mockedUseQuery.mockImplementation(() => ({
+      data: [],
+      isLoading: false,
+      error: 'network down',
+      refetch: jest.fn(),
+    }));
+
+    const { result } = renderHook(() => useVideos('test'));
+
+    expect(result.current[2].error?.message).toBe(
+      'Unable to fetch videos right now. Please try again.',
+    );
   });
 });
