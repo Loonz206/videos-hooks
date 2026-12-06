@@ -25,9 +25,8 @@ describe('AppErrorScreen', () => {
   it('uses the built-in reload fallback when no retry callback is provided', () => {
     render(<AppErrorScreen error={null} errorId={undefined} />);
 
-    expect(
-      screen.getByRole('button', { name: 'Try again' }),
-    ).toBeInTheDocument();
+    const retryButton = screen.getByRole('button', { name: 'Try again' });
+    expect(retryButton).toBeInTheDocument();
     expect(screen.queryByText('Reference ID:')).not.toBeInTheDocument();
   });
 });

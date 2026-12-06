@@ -10,11 +10,36 @@ interface Video {
   };
 }
 
-const VideoDetail = ({ video }: { video: Video | null }) => {
-  if (!video) {
+const VideoDetail = ({
+  video,
+  isLoading = false,
+}: {
+  video: Video | null;
+  isLoading?: boolean;
+}) => {
+  if (isLoading) {
     return <div className="video-detail__loading">Loading...</div>;
   }
-  const videoSrc = `https://www.youtube.com/embed/${video.id.videoId}`;
+
+  if (!video) {
+    return (
+      <div className="video-detail__loading">
+        Search for a video to get started.
+      </div>
+    );
+  }
+
+  const videoId = video.id?.videoId?.trim();
+
+  if (!videoId) {
+    return (
+      <div className="video-detail__loading">
+        This video is unavailable. Try selecting another result.
+      </div>
+    );
+  }
+
+  const videoSrc = `https://www.youtube.com/embed/${videoId}`;
   return (
     <article className="video-detail">
       <div className="video-detail__embed">

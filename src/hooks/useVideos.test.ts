@@ -47,6 +47,7 @@ describe('useVideos', () => {
       data: [],
       isLoading: false,
       error: null,
+      refetch: jest.fn(),
     }));
   });
 
@@ -62,6 +63,7 @@ describe('useVideos', () => {
       data: queryKey[1] === 'react hooks' ? [createVideo('react-1')] : [],
       isLoading: false,
       error: null,
+      refetch: jest.fn(),
     }));
 
     const { result } = renderHook(() => useVideos('initial'));
@@ -74,8 +76,8 @@ describe('useVideos', () => {
       queryKey: ['videos', 'react hooks'],
       queryFn: expect.any(Function),
       staleTime: 1000 * 60 * 5,
-      retry: 1,
-      throwOnError: true,
+      retry: 0,
+      throwOnError: false,
     });
   });
 
@@ -90,22 +92,22 @@ describe('useVideos', () => {
       queryKey: ['videos', '   '],
       queryFn: expect.any(Function),
       staleTime: 1000 * 60 * 5,
-      retry: 1,
-      throwOnError: true,
+      retry: 0,
+      throwOnError: false,
     });
     expect(mockedUseQuery).not.toHaveBeenCalledWith({
       queryKey: ['videos', ''],
       queryFn: expect.any(Function),
       staleTime: 1000 * 60 * 5,
-      retry: 1,
-      throwOnError: true,
+      retry: 0,
+      throwOnError: false,
     });
     expect(mockedUseQuery).toHaveBeenLastCalledWith({
       queryKey: ['videos', 'initial'],
       queryFn: expect.any(Function),
       staleTime: 1000 * 60 * 5,
-      retry: 1,
-      throwOnError: true,
+      retry: 0,
+      throwOnError: false,
     });
   });
 
@@ -116,6 +118,7 @@ describe('useVideos', () => {
       data: cachedVideos,
       isLoading: false,
       error: null,
+      refetch: jest.fn(),
     }));
 
     const { result } = renderHook(() => useVideos('cached'));
@@ -128,6 +131,7 @@ describe('useVideos', () => {
       data: [],
       isLoading: false,
       error: new Error('API Error'),
+      refetch: jest.fn(),
     }));
 
     const { result } = renderHook(() => useVideos('error'));
@@ -190,11 +194,20 @@ describe('useVideos', () => {
     await expect(queryFn()).rejects.toThrow('API Error: 500');
   });
 
+  it('throws when queryFn is called without a search term', async () => {
+    renderHook(() => useVideos(''));
+
+    const queryFn = mockedUseQuery.mock.calls[0][0].queryFn;
+
+    await expect(queryFn()).rejects.toThrow('No search term provided');
+  });
+
   it('uses an empty array when useQuery returns undefined data', () => {
     mockedUseQuery.mockImplementation(() => ({
       data: undefined,
       isLoading: false,
       error: null,
+      refetch: jest.fn(),
     }));
 
     const { result } = renderHook(() => useVideos('test'));
@@ -209,8 +222,23 @@ describe('useVideos', () => {
       queryKey: ['videos', 'config test'],
       queryFn: expect.any(Function),
       staleTime: 1000 * 60 * 5,
-      retry: 1,
-      throwOnError: true,
+      retry: 0,
+      throwOnError: false,
     });
+  });
+
+  it('normalizes non-Error query errors to a friendly message', () => {
+    mockedUseQuery.mockImplementation(() => ({
+      data: [],
+      isLoading: false,
+      error: 'network down',
+      refetch: jest.fn(),
+    }));
+
+    const { result } = renderHook(() => useVideos('test'));
+
+    expect(result.current[2].error?.message).toBe(
+      'Unable to fetch videos right now. Please try again.',
+    );
   });
 });

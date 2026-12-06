@@ -4,13 +4,19 @@ import './SearchBar.css';
 const SearchBar = ({
   onFormSubmit,
 }: {
-  onFormSubmit: (term: string) => void;
+  onFormSubmit: (term: string) => void | Promise<void>;
 }) => {
   const [term, setTerm] = useState('');
 
   const onSubmit = (event: React.FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    onFormSubmit(term);
+    const trimmedTerm = term.trim();
+
+    if (!trimmedTerm) {
+      return;
+    }
+
+    onFormSubmit(trimmedTerm);
   };
 
   return (
@@ -27,7 +33,11 @@ const SearchBar = ({
             placeholder="Search videos"
             onChange={(event) => setTerm(event.target.value)}
           />
-          <button type="submit" className="searchbar__button">
+          <button
+            type="submit"
+            className="searchbar__button"
+            disabled={!term.trim()}
+          >
             Search
           </button>
         </div>
