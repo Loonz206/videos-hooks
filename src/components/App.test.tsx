@@ -111,4 +111,36 @@ describe('App search flow', () => {
       screen.queryByText('Bacon Cheeseburgers Result'),
     ).not.toBeInTheDocument();
   });
+
+  test('shows an inline error when a search request fails', async () => {
+    (youtube.get as jest.Mock).mockImplementation(
+      async (_path: string, { params }: { params: { q: string } }) => {
+        if (params.q === 'react hooks') {
+          throw new Error('Network failed');
+        }
+
+        return {
+          status: 200,
+          data: {
+            items: MOCK_RESULTS[params.q as keyof typeof MOCK_RESULTS] ?? [],
+          },
+        };
+      },
+    );
+
+    renderApp();
+
+    await screen.findAllByText('Bacon Cheeseburgers Result');
+
+    const input = screen.getByRole('textbox', { name: /video search/i });
+    fireEvent.change(input, { target: { value: 'react hooks' } });
+    fireEvent.click(screen.getByRole('button', { name: /^search$/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent('Network failed');
+      expect(
+        screen.getByRole('button', { name: /try again/i }),
+      ).toBeInTheDocument();
+    });
+  });
 });

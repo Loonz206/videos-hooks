@@ -1,11 +1,12 @@
 import './VideoItem.css';
+import type { Video } from '../../hooks/useVideos.ts';
 
 const VideoItem = ({
   video,
   onVideoSelect,
 }: {
-  video: any;
-  onVideoSelect: (video: any) => void;
+  video: Video;
+  onVideoSelect: (video: Video) => void;
 }) => {
   if (!video) return null;
 

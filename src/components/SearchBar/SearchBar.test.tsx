@@ -38,10 +38,10 @@ describe('SearchBar', () => {
     expect(mockOnFormSubmit).toHaveBeenCalledTimes(1);
   });
 
-  test('calls onFormSubmit with empty string if input is empty', () => {
+  test('does not call onFormSubmit if input is empty', () => {
     const mockOnFormSubmit = jest.fn();
     render(<SearchBar onFormSubmit={mockOnFormSubmit} />);
     fireEvent.submit(screen.getByRole('textbox').closest('form'));
-    expect(mockOnFormSubmit).toHaveBeenCalledWith('');
+    expect(mockOnFormSubmit).not.toHaveBeenCalled();
   });
 });

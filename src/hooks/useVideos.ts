@@ -23,7 +23,18 @@ interface YoutubeResponse {
   items: Video[];
 }
 
-type UseVideosReturn = [Video[], (term: string) => Promise<void>];
+interface UseVideosState {
+  isLoading: boolean;
+  error: Error | null;
+  retry: () => Promise<void>;
+  searchTerm: string;
+}
+
+type UseVideosReturn = [
+  Video[],
+  (term: string) => Promise<void>,
+  UseVideosState,
+];
 
 const fetchVideos = async (term: string): Promise<Video[]> => {
   if (!term) {
@@ -53,12 +64,17 @@ const fetchVideos = async (term: string): Promise<Video[]> => {
 const useVideos = (defaultSearchTerm: string): UseVideosReturn => {
   const [searchTerm, setSearchTerm] = useState(defaultSearchTerm);
 
-  const { data: videos = [] } = useQuery({
+  const {
+    data: videos = [],
+    isLoading,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ['videos', searchTerm],
     queryFn: () => fetchVideos(searchTerm),
     staleTime: 1000 * 60 * 5, // Consider data fresh for 5 minutes
-    retry: 1,
-    throwOnError: true,
+    retry: 0,
+    throwOnError: false,
   });
 
   const search = async (term: string): Promise<void> => {
@@ -71,7 +87,28 @@ const useVideos = (defaultSearchTerm: string): UseVideosReturn => {
     setSearchTerm(normalizedTerm);
   };
 
-  return [videos, search];
+  const retry = async (): Promise<void> => {
+    await refetch();
+  };
+
+  const normalizedError =
+    error instanceof Error
+      ? error
+      : error
+        ? new Error('Unable to fetch videos right now. Please try again.')
+        : null;
+
+  return [
+    videos,
+    search,
+    {
+      isLoading,
+      error: normalizedError,
+      retry,
+      searchTerm,
+    },
+  ];
 };
 
+export type { Video };
 export default useVideos;

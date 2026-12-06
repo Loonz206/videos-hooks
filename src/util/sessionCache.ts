@@ -62,7 +62,15 @@ const setDataToCache = (id: string, value: unknown) => {
       message: 'Failed to set session cache',
       error,
     });
-    cleanUpStorage(data);
+    try {
+      cleanUpStorage(data);
+    } catch (cleanupError) {
+      logger.error({
+        event: 'cache.session.cleanup_failed',
+        message: 'Failed to clean up session cache after write failure',
+        error: cleanupError,
+      });
+    }
   }
 };
 
@@ -95,13 +103,22 @@ const cleanUpStorage = (data: Record<string, SessionCacheItem>) => {
     delete data[oldestKey];
   }
 
-  store.set(
-    SESSION_CACHE,
-    JSON.stringify({
-      data,
-      nextCleanup: currentTime() + twoWeeks,
-    }),
-  );
+  try {
+    store.set(
+      SESSION_CACHE,
+      JSON.stringify({
+        data,
+        nextCleanup: currentTime() + twoWeeks,
+      }),
+    );
+  } catch (error) {
+    logger.error({
+      event: 'cache.session.cleanup_write_failed',
+      message: 'Failed to persist session cache cleanup results',
+      error,
+    });
+    throw error;
+  }
 };
 
 export { setDataToCache, getSessionCache, cleanUpStorage };
