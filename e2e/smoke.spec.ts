@@ -107,15 +107,12 @@ test('selecting another video updates the detail view', async ({ page }) => {
   await expect(page.getByText('Default search video two')).toBeVisible();
 });
 
-test('api failures trigger the application error boundary fallback', async ({
-  page,
-}) => {
+test('api failures show inline recoverable error state', async ({ page }) => {
   await page.goto('/');
 
   await page.getByLabel('Video Search').fill('api-failure');
   await page.locator('button.searchbar__button').click();
 
-  await expect(
-    page.getByRole('heading', { name: 'We could not load this app.' }),
-  ).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText('500');
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
 });
